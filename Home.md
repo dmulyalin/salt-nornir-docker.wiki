@@ -37,8 +37,8 @@ devices using NETCONF with Openconfig YANG model utilizing Nornir-Salt Ncclient 
 <details><summary>Commands used in demonstration</summary>
 
 ```
-salt nrp1 nr.cfg_gen filename="salt://rpc/oc_interfaces.xml"
-salt nrp1 nr.nc transaction config="salt://rpc/oc_interfaces.xml"
+salt nrp1 nr.cfg_gen filename="salt://rpc/oc_interface.xml"
+salt nrp1 nr.nc transaction config="salt://rpc/oc_interface.xml"
 salt nrp1 nr.cli "show int description | inc 555
 ```
 </details>
