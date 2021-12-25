@@ -32,6 +32,8 @@ TTP custom and repository templates.
 In addition to parsing, SaltStack has [output modules](https://docs.saltproject.io/en/latest/ref/output/all/index.html) providing 
 capability to output structured data results in a variety of formats.
 
+This example shows how to parse show commands output for Cisco IOS-XE, IOS-XR and NX-OS devices.
+
 <details><summary>nr.cli parsing demo</summary>
 <img src="nr_cli_parsing_examples.gif">  
 </details>
