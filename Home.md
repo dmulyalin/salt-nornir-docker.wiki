@@ -2,7 +2,7 @@
 
 Here follows a number of gif samples to demonstrate some of Nornir Proxy Minion capabilities.
 
-## Using CLI to retrieve output
+## Using CLI to retrieve show commands output
 
 This examples shows output for "show clock" command from Cisco IOS-XE, IOS-XR and NX-OS 
 devices using Netmiko, NAPALM, Scrapli and PyATS plugins.
@@ -20,6 +20,30 @@ salt nrp1 nr.cli "show clock" plugin=netmiko
 salt nrp1 nr.cli "show clock" plugin=scrapli
 salt nrp1 nr.cli "show clock" plugin=napalm
 salt nrp1 nr.cli "show clock" plugin=pyats
+```
+</details>
+
+
+## Parsing CLI output - screen scraping
+
+Salt-Nornir provides integration with TextFSM based NTC-Templates, NAPALM getters, PYATS Genie parsers, 
+TTP custom and repository templates.
+
+In addition to parsing, SaltStack has [output modules](https://docs.saltproject.io/en/latest/ref/output/all/index.html) providing 
+capability to output structured data results in a variety of formats.
+
+<details><summary>nr.cli parsing demo</summary>
+<img src="nr_cli_parsing_examples.gif">  
+</details>
+
+<details><summary>Commands used in demonstration</summary>
+
+```
+salt nrp1 nr.cli "show ip route" ntfsm=True --out=pprint
+salt nrp1 nr.task nornir_napalm.plugins.tasks.napalm_get getters='["facts"]' --out=yaml
+salt nrp1 nr.cli "show version" plugin=pyats parse=True --out=json
+salt nrp1 nr.cli "show clock"  run_ttp="{{ time }} {{ zone }} {{ weekday }} {{ month }} {{ day }} {{ year }}" --out=table
+salt nrp1 nr.cli run_ttp="ttp://misc/Netmiko/cisco.iosxr.cfg.interface.txt" FC=xr
 ```
 </details>
 
