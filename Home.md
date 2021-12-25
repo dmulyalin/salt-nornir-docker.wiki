@@ -59,6 +59,7 @@ import salt.client
 
 client = salt.client.LocalClient()
 
+# same as - salt nrp1 nr.cli "show ip route" ntfsm=True
 parse_ntc_textfsm_show_ip_route = client.cmd(
     tgt="nrp1",
     fun="nr.cli",
@@ -66,6 +67,7 @@ parse_ntc_textfsm_show_ip_route = client.cmd(
     kwarg={"ntfsm": True},
 )
 
+# same as - salt nrp1 nr.task nornir_napalm.plugins.tasks.napalm_get getters='["facts"]'
 parse_napalm_get_facts = client.cmd(
     tgt="nrp1",
     fun="nr.task",
@@ -73,6 +75,7 @@ parse_napalm_get_facts = client.cmd(
     kwarg={"getters": ["facts"]}
 )
 
+# same as - salt nrp1 nr.cli "show version" plugin=pyats parse=True
 parse_pyats_geneie_show_version = client.cmd(
     tgt="nrp1",
     fun="nr.cli",
@@ -80,6 +83,7 @@ parse_pyats_geneie_show_version = client.cmd(
     kwarg={"plugin": "pyats", "parse": True}
 )
 
+# same as - salt nrp1 nr.cli "show clock"  run_ttp="{{ time }} {{ zone }} {{ weekday }} {{ month }} {{ day }} {{ year }}"
 parse_ttp_inline_show_clock = client.cmd(
     tgt="nrp1",
     fun="nr.cli",
@@ -89,6 +93,7 @@ parse_ttp_inline_show_clock = client.cmd(
     }
 )
 
+# same as - salt nrp1 nr.cli run_ttp="ttp://misc/Netmiko/cisco.iosxr.cfg.interface.txt" FC=xr
 parse_ttp_templates_xr_interface_cfg = client.cmd(
     tgt="nrp1",
     fun="nr.cli",
