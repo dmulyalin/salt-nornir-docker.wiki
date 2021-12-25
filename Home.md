@@ -49,6 +49,56 @@ salt nrp1 nr.cli run_ttp="ttp://misc/Netmiko/cisco.iosxr.cfg.interface.txt" FC=x
 ```
 </details>
 
+Alternatively, can invoke SaltStack Python API on Salt-Master to consume structured 
+data produced by screen scraping.
+
+<details><summary>nr.cli parsing using Python API</summary>
+
+```
+import salt.client
+
+client = salt.client.LocalClient()
+
+parse_ntc_textfsm_show_ip_route = client.cmd(
+    tgt="nrp1",
+    fun="nr.cli",
+    arg=["show ip route"],
+    kwarg={"ntfsm": True},
+)
+
+parse_napalm_get_facts = client.cmd(
+    tgt="nrp1",
+    fun="nr.task",
+    arg=["nornir_napalm.plugins.tasks.napalm_get"],
+    kwarg={"getters": ["facts"]}
+)
+
+parse_pyats_geneie_show_version = client.cmd(
+    tgt="nrp1",
+    fun="nr.cli",
+    arg=["show version"],
+    kwarg={"plugin": "pyats", "parse": True}
+)
+
+parse_ttp_inline_show_clock = client.cmd(
+    tgt="nrp1",
+    fun="nr.cli",
+    arg=["show clock"],
+    kwarg={
+        "run_ttp": "{{ time }} {{ zone }} {{ weekday }} {{ month }} {{ day }} {{ year }}"
+    }
+)
+
+parse_ttp_templates_xr_interface_cfg = client.cmd(
+    tgt="nrp1",
+    fun="nr.cli",
+    kwarg={
+        "run_ttp": "ttp://misc/Netmiko/cisco.iosxr.cfg.interface.txt",
+        "FC": "xr"
+    }
+)
+```
+</details>
 
 ## Using NETCONF with Openconfig YANG model to create loopback interface
 
