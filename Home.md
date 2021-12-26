@@ -7,7 +7,7 @@ Here follows a number of gif samples to demonstrate some of Nornir Proxy Minion 
 This examples shows output for "show clock" command from Cisco IOS-XE, IOS-XR and NX-OS 
 devices using Netmiko, NAPALM, Scrapli and PyATS plugins.
 
-<details><summary>nr.cli demo</summary>
+<details><summary>GIF - nr.cli demo</summary>
 <img src="nr_cli_example.gif">  
 </details>
 
@@ -34,7 +34,7 @@ capability to output structured data results in a variety of formats.
 
 This example shows how to parse show commands output for Cisco IOS-XE, IOS-XR and NX-OS devices.
 
-<details><summary>nr.cli parsing demo</summary>
+<details><summary>GIF - nr.cli parsing demo</summary>
 <img src="nr_cli_parsing_examples.gif">  
 </details>
 
@@ -111,7 +111,7 @@ This example demonstrates how to create Loopback555 interface on Cisco IOS-XE, I
 devices using NETCONF with Openconfig YANG model utilizing Nornir-Salt Ncclient plugin 
 `transaction` feature.
 
-<details><summary>nr.nc demo</summary>
+<details><summary>GIF - nr.nc demo</summary>
 <img src="nr_nc_openconfig_intf_example.gif">  
 </details>
 
