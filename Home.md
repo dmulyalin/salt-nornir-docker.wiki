@@ -4,11 +4,11 @@ Here follows a number of gif samples to demonstrate some of Nornir Proxy Minion 
 
 ## Using CLI to retrieve show commands output
 
-This examples shows output for "show clock" command from Cisco IOS-XE, IOS-XR and NX-OS 
+This examples shows output for "show clock" command from Cisco IOS-XE, IOS-XR and NX-OS
 devices using Netmiko, NAPALM, Scrapli and PyATS plugins.
 
 <details><summary>GIF - nr.cli demo</summary>
-<img src="nr_cli_example.gif">  
+<img src="nr_cli_example.gif">
 </details>
 
 <details><summary>Commands used in demonstration</summary>
@@ -26,16 +26,16 @@ salt nrp1 nr.cli "show clock" plugin=pyats
 
 ## Parsing CLI output - screen scraping
 
-Salt-Nornir provides integration with TextFSM based NTC-Templates, NAPALM getters, PYATS Genie parsers, 
+Salt-Nornir provides integration with TextFSM based NTC-Templates, NAPALM getters, PYATS Genie parsers,
 TTP custom and repository templates.
 
-In addition to parsing, SaltStack has [output modules](https://docs.saltproject.io/en/latest/ref/output/all/index.html) providing 
+In addition to parsing, SaltStack has [output modules](https://docs.saltproject.io/en/latest/ref/output/all/index.html) providing
 capability to output structured data results in a variety of formats.
 
 This example shows how to parse show commands output for Cisco IOS-XE, IOS-XR and NX-OS devices.
 
 <details><summary>GIF - nr.cli parsing demo</summary>
-<img src="nr_cli_parsing_examples.gif">  
+<img src="nr_cli_parsing_examples.gif">
 </details>
 
 <details><summary>Commands used in demonstration</summary>
@@ -49,7 +49,7 @@ salt nrp1 nr.cli run_ttp="ttp://misc/Netmiko/cisco.iosxr.cfg.interface.txt" FC=x
 ```
 </details>
 
-Alternatively, can invoke SaltStack Python API on Salt-Master to consume structured 
+Alternatively, can invoke SaltStack Python API on Salt-Master to consume structured
 data produced by screen scraping.
 
 <details><summary>nr.cli parsing using Python API</summary>
@@ -107,12 +107,12 @@ parse_ttp_templates_xr_interface_cfg = client.cmd(
 
 ## Using NETCONF with Openconfig YANG model to create loopback interface
 
-This example demonstrates how to create Loopback555 interface on Cisco IOS-XE, IOS-XR and NX-OS 
-devices using NETCONF with Openconfig YANG model utilizing Nornir-Salt Ncclient plugin 
+This example demonstrates how to create Loopback555 interface on Cisco IOS-XE, IOS-XR and NX-OS
+devices using NETCONF with Openconfig YANG model utilizing Nornir-Salt Ncclient plugin
 `transaction` feature.
 
 <details><summary>GIF - nr.nc demo</summary>
-<img src="nr_nc_openconfig_intf_example.gif">  
+<img src="nr_nc_openconfig_intf_example.gif">
 </details>
 
 <details><summary>Commands used in demonstration</summary>
@@ -153,5 +153,27 @@ conditionals account for that by checking host's Nornir inventory `platform` att
     </interface>
   </interfaces>
 </nc:config>
+```
+</details>
+
+## Using nr.event runner to view tasks progress
+
+Sensible jobs execution progress is something that SaltStack is lacking due to the
+distributed design architecture it is based upon. Salt-Nornir `nr.event` runner
+created to help to address Nornir tasks execution progress monitoring. This
+demonstrations show how to use `nr.event` runner `logs` and `bars` monitoring
+modes. Additionally, `raw` mode exists to display task progress events as is.
+
+<details><summary>GIF - salt-run nr.event demo</summary>
+<img src="salt_nornir_event_progress.gif">
+</details>
+
+<details><summary>Commands used in demonstration</summary>
+
+```
+salt "nrp*" nr.cli "show version" "show clock" "show ip int brief" "show ntp status" event_progress=True
+salt-run nr.event
+salt-run nr.event progress=bars
+ctrl+z - to stop salt-run nr.event loop gracefully
 ```
 </details>
